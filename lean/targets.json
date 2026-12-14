@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-052446-B092-OneSidedLacunaryBlockDensityThreshold",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "cb345cd7619d8607dabeb7d07df80ad1e0e5812066145fa509f3262d0bd0e47a",
+      "source": {
+        "revision": "f50d7e6c29cd95f72dc1d5e68ab43de1a53c8b69",
+        "path": "README.md",
+        "sha256": "d7e672edd2083d02e49772de3690d5689b2b27da039bbfad41e0d497ba8402dc",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Astérisque 61 (1979), printed page 77, the block construction at the end of the page, and printed page 78, the opening threshold conjecture.",
+        "prior_credit": "Paul Erdős posed the conjecture. Gérald Tenenbaum gave a double exponential counterexample to the published one-sided claim using a necessary condition of Richard R. Hall and Gérald Tenenbaum. Tenenbaum also proved the threshold for the two-sided growth condition he reported from later discussions with Erdős."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does there exist a single real constant $\\alpha$ with $0<\\alpha<1$ such that for every sequence as specified below and every real $\\beta$, both of the following hold?\n\n- If $\\beta<\\alpha$, then $M_\\beta$ has natural density $1$.\n- If $\\beta>\\alpha$, then $M_\\beta$ has a natural density $\\delta$ with $\\delta<1$.",
+          "title": "Erdős Problem 691 on the block density threshold with one-sided lacunarity",
+          "value": "The proposition records the one-sided hypothesis and both natural-density claims from the printed conjecture. A formal disproof can use a sequence of block starts that satisfies the lower growth bound and fails to give density one below a proposed threshold."
+        },
+        "zh": {
+          "statement": "是否存在一个实常数 $\\alpha$，满足 $0<\\alpha<1$，使得对下文规定的每个数列和每个实数 $\\beta$，下列两条都成立？\n\n- 若 $\\beta<\\alpha$，则 $M_\\beta$ 的自然密度为 $1$。\n- 若 $\\beta>\\alpha$，则 $M_\\beta$ 的自然密度存在，且其值 $\\delta$ 满足 $\\delta<1$。",
+          "title": "Erdős 第 691 题中单侧稀疏条件下的分块密度阈值",
+          "value": "把印本猜想的单侧增长条件和两条自然密度结论写成可验证的命题。否证可以给出一列满足增长下界的分块起点，使某个低于候选阈值的指数得不到密度一。"
+        }
+      }
+    }
+  }
 }
