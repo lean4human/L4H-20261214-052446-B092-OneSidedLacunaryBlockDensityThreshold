@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "cb345cd7619d8607dabeb7d07df80ad1e0e5812066145fa509f3262d0bd0e47a",
-      "source": {
-        "revision": "85e1dc20fcc7507e370610d5fbf4fccbef8ee3d7",
-        "path": "README.md",
-        "sha256": "6c40ad798899387dcbbbe9413956963e57e30a6a3d42e89d5f2c427327c8f6db",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Astérisque 61 (1979), printed page 77, the block construction at the end of the page, and printed page 78, the opening threshold conjecture.",
-        "prior_credit": "Paul Erdős posed the conjecture. Gérald Tenenbaum gave a double exponential counterexample to the published one-sided claim using a necessary condition of Richard R. Hall and Gérald Tenenbaum. Tenenbaum also proved the threshold for the two-sided growth condition he reported from later discussions with Erdős."
-      },
       "reading": {
         "en": {
           "statement": "Does there exist a single real constant $\\alpha$ with $0<\\alpha<1$ such that for every sequence as specified below and every real $\\beta$, both of the following hold?\n\n- If $\\beta<\\alpha$, then $M_\\beta$ has natural density $1$.\n- If $\\beta>\\alpha$, then $M_\\beta$ has a natural density $\\delta$ with $\\delta<1$.",
@@ -35,7 +23,43 @@
           "title": "Erdős 第 691 题中单侧稀疏条件下的分块密度阈值",
           "value": "把印本猜想的单侧增长条件和两条自然密度结论写成可验证的命题。否证可以给出一列满足增长下界的分块起点，使某个低于候选阈值的指数得不到密度一。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "第一块宽度参数为一，首项为一时第一块为空。两个端点均排除。临界指数等于阈值时没有结论，自然数截点零不影响极限。",
+        "correspondence": {
+          "conclusion": "存在一个位于零和一之间的实阈值同时支配两侧。低侧取密度一，高侧有一个严格小于一的自然密度。",
+          "correspondence": "纸本的 k 对应 Lean 的 i 加一。乘法比较保持比值下界，Real.rpow 保持实指数，atTop 与 nhds 表示通常的自然密度极限。",
+          "definitions": "块是严格开区间内的正整数，倍数集取具有某个块内约数的正整数，密度是从一到正整数截点的有限计数比例的通常极限。",
+          "hypotheses": "每条数列有自己的同一个正实数 c，并对所有相邻项满足严格的比值下界。首项任取正整数，后续正性由增长推出。",
+          "reviewer": "site-review-jwcYFctcOkrF08YttDxc-8XDt47L1V7dZyZ9_LnZODE",
+          "scope": "E691 主条目的一般密度一判据有独立题号。本条固定 1979 年印本单侧猜想。1996 年作者稿第 5 页给出该猜想的完整否证，并另述后来讨论的双侧情形。",
+          "source_statement": "Paul Erdős 在 Astérisque 61（1979）印本第 77 页末给出块构造，第 78 页开头以 It seems certain 引出统一阈值。冻结中英文保留同一组严格比较。"
+        },
+        "dependencies": "文本核读依赖 1979 年印本、固定冻结稿和目标。文献否证依赖 Tenenbaum 1996 年第 2 页定理 A 与第 5 页反例。站内证明需同题仓固定提交的正式 CI 与同次运行产物。",
+        "domains": "数列、约数、被整除数和截点来自自然数，首项、约数、倍数与有效截点为正。阈值、增长常数、指数及密度值使用实数。",
+        "evidence": {
+          "audit_sha256": "6af51f0179f069c90c8f4d64cd955c2d162fc49797f38d04bd8c278db976f486",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6b22f9a62c7b73e8bc4025b1f8d4a7ca0268fbeb2529db753caf7a5ae6694b0b"
+        },
+        "nonvacuity": "三的幂次形成合法数列。每个候选阈值都有严格低侧的正指数和严格高侧的指数。双重指数取整给出合法的低侧反例数列。",
+        "preparer": "site-publication-85e1dc20fcc7507e370610d5fbf4fccbef8ee3d7",
+        "reviewer": "site-review-jwcYFctcOkrF08YttDxc-8XDt47L1V7dZyZ9_LnZODE",
+        "source_sha256": "6c40ad798899387dcbbbe9413956963e57e30a6a3d42e89d5f2c427327c8f6db",
+        "target_digest": "cb345cd7619d8607dabeb7d07df80ad1e0e5812066145fa509f3262d0bd0e47a"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Astérisque 61 (1979), printed page 77, the block construction at the end of the page, and printed page 78, the opening threshold conjecture.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős posed the conjecture. Gérald Tenenbaum gave a double exponential counterexample to the published one-sided claim using a necessary condition of Richard R. Hall and Gérald Tenenbaum. Tenenbaum also proved the threshold for the two-sided growth condition he reported from later discussions with Erdős.",
+        "revision": "85e1dc20fcc7507e370610d5fbf4fccbef8ee3d7",
+        "sha256": "6c40ad798899387dcbbbe9413956963e57e30a6a3d42e89d5f2c427327c8f6db"
+      },
+      "state": "ready",
+      "target_digest": "cb345cd7619d8607dabeb7d07df80ad1e0e5812066145fa509f3262d0bd0e47a"
     }
   }
 }
