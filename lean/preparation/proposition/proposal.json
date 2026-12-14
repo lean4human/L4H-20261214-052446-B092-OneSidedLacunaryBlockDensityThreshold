@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a single real constant $\\alpha$ with $0<\\alpha<1$ such that for every sequence as specified below and every real $\\beta$, both of the following hold?",
+      "id": "threshold-scope",
+      "lean_fragment": "∃ α : ℝ, 0 < α ∧ α < 1 ∧\n  ∀ n : ℕ → ℕ,\n    0 < n 0 →\n    (∃ c : ℝ, 0 < c ∧\n      ∀ i : ℕ, (1 + c) * (n i : ℝ) < (n (i + 1) : ℝ)) →\n    ∀ β : ℝ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "设 $(n_k)_{k\\ge 1}$ 是正整数列，首项 $n_1$ 可以是任意正整数。假设存在固定实数 $c>0$，使每个 $k\\ge 1$ 都满足\n$$n_{k+1}>(1+c)n_k.$$",
+      "id": "positive-start-and-growth",
+      "lean_fragment": "0 < n 0 →\n    (∃ c : ℝ, 0 < c ∧\n      ∀ i : ℕ, (1 + c) * (n i : ℝ) < (n (i + 1) : ℝ)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a real exponent $\\beta$, set $\\eta_k=1/k^\\beta$. In particular $\\eta_1=1$. Define the set of block divisors and its set of multiples.\n\n$$B_\\beta=\\bigcup_{k\\ge 1}\\{d\\in\\mathbb{Z}_{>0}: n_k<d<n_k(1+1/k^\\beta)\\}$$",
+      "id": "integer-open-blocks",
+      "lean_fragment": "∃ i d : ℕ, d ∣ m ∧ (n i : ℝ) < (d : ℝ) ∧\n          (d : ℝ) < (n i : ℝ) * (1 + 1 / Real.rpow ((i : ℝ) + 1) β)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$M_\\beta=\\{m\\in\\mathbb{Z}_{>0}:\\exists d\\in B_\\beta,\\ d\\mid m\\}.$$",
+      "id": "positive-multiples",
+      "lean_fragment": "let multiples : Set ℕ := {m | 0 < m ∧\n        ∃ i d : ℕ, d ∣ m ∧ (n i : ℝ) < (d : ℝ) ∧\n          (d : ℝ) < (n i : ℝ) * (1 + 1 / Real.rpow ((i : ℝ) + 1) β)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "称 $M_\\beta$ 的自然密度为实数 $\\delta$，是指沿正整数 $x$ 有\n$$\\lim_{x\\to\\infty}\\frac{\\lvert M_\\beta\\cap\\{1,\\ldots,x\\}\\rvert}{x}=\\delta.$$",
+      "id": "natural-density",
+      "lean_fragment": "let hasDensity : ℝ → Prop := fun δ =>\n        Filter.Tendsto\n          (fun x : ℕ => (Set.ncard (multiples ∩ Set.Icc 1 x) : ℝ) / (x : ℝ))\n          Filter.atTop (nhds δ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- If $\\beta<\\alpha$, then $M_\\beta$ has natural density $1$.",
+      "id": "below-threshold",
+      "lean_fragment": "(β < α → hasDensity 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- 若 $\\beta>\\alpha$，则 $M_\\beta$ 的自然密度存在，且其值 $\\delta$ 满足 $\\delta<1$。",
+      "id": "above-threshold",
+      "lean_fragment": "(α < β → ∃ δ : ℝ, δ < 1 ∧ hasDensity δ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-85e1dc20fcc7507e370610d5fbf4fccbef8ee3d7",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target records the printed conjecture with one threshold for all admissible sequences, strict block endpoints, and existence of a density below one in the upper branch. The published counterexample gives the disproof direction. Formal verification is pending.",
+      "credit": "Paul Erdős posed the conjecture in 1979. Gérald Tenenbaum supplied the double exponential counterexample in 1996 using a necessary condition of Richard R. Hall and Gérald Tenenbaum. Tenenbaum also established the density one threshold under the later two-sided growth condition.",
+      "motivation": "Erdős used blocks of possible divisors to ask whether the decay of their relative widths determines if almost every positive integer has a divisor in a block.",
+      "statement": "Does there exist a single real constant $\\alpha$ with $0<\\alpha<1$ such that for every sequence as specified below and every real $\\beta$, both of the following hold?\n\n- If $\\beta<\\alpha$, then $M_\\beta$ has natural density $1$.\n- If $\\beta>\\alpha$, then $M_\\beta$ has a natural density $\\delta$ with $\\delta<1$.",
+      "title": "Erdős Problem 691 on the block density threshold with one-sided lacunarity"
+    },
+    "zh": {
+      "contribution": "Lean 目标固定了印本的统一阈值、开区间以及高侧自然密度存在且小于一的要求。文献反例给出否证方向，站内形式化验收待完成。",
+      "credit": "Paul Erdős 于 1979 年提出猜想。Gérald Tenenbaum 于 1996 年用 Richard R. Hall 与 Gérald Tenenbaum 的必要条件给出双重指数反例，并在后来讨论的双侧增长条件下确定密度一的阈值。",
+      "motivation": "Erdős 用分块约数集追问，块的相对宽度缩小得多快，才会改变几乎每个正整数都有一个块内约数的性质。",
+      "statement": "是否存在一个实常数 $\\alpha$，满足 $0<\\alpha<1$，使得对下文规定的每个数列和每个实数 $\\beta$，下列两条都成立？\n\n- 若 $\\beta<\\alpha$，则 $M_\\beta$ 的自然密度为 $1$。\n- 若 $\\beta>\\alpha$，则 $M_\\beta$ 的自然密度存在，且其值 $\\delta$ 满足 $\\delta<1$。",
+      "title": "Erdős 第 691 题中单侧稀疏条件下的分块密度阈值"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-052446-B092-OneSidedLacunaryBlockDensityThreshold",
+  "review_scope": {
+    "boundary_cases": "第一块宽度参数为一，首项为一时第一块为空。两个端点均排除。临界指数等于阈值时没有结论，自然数截点零不影响极限。",
+    "correspondence": {
+      "conclusion": "存在一个位于零和一之间的实阈值同时支配两侧。低侧取密度一，高侧有一个严格小于一的自然密度。",
+      "correspondence": "纸本的 k 对应 Lean 的 i 加一。乘法比较保持比值下界，Real.rpow 保持实指数，atTop 与 nhds 表示通常的自然密度极限。",
+      "definitions": "块是严格开区间内的正整数，倍数集取具有某个块内约数的正整数，密度是从一到正整数截点的有限计数比例的通常极限。",
+      "hypotheses": "每条数列有自己的同一个正实数 c，并对所有相邻项满足严格的比值下界。首项任取正整数，后续正性由增长推出。",
+      "reviewer": "site-review-jwcYFctcOkrF08YttDxc-8XDt47L1V7dZyZ9_LnZODE",
+      "scope": "E691 主条目的一般密度一判据有独立题号。本条固定 1979 年印本单侧猜想。1996 年作者稿第 5 页给出该猜想的完整否证，并另述后来讨论的双侧情形。",
+      "source_statement": "Paul Erdős 在 Astérisque 61（1979）印本第 77 页末给出块构造，第 78 页开头以 It seems certain 引出统一阈值。冻结中英文保留同一组严格比较。"
+    },
+    "dependencies": "文本核读依赖 1979 年印本、固定冻结稿和目标。文献否证依赖 Tenenbaum 1996 年第 2 页定理 A 与第 5 页反例。站内证明需同题仓固定提交的正式 CI 与同次运行产物。",
+    "domains": "数列、约数、被整除数和截点来自自然数，首项、约数、倍数与有效截点为正。阈值、增长常数、指数及密度值使用实数。",
+    "nonvacuity": "三的幂次形成合法数列。每个候选阈值都有严格低侧的正指数和严格高侧的指数。双重指数取整给出合法的低侧反例数列。",
+    "preparer": "site-publication-85e1dc20fcc7507e370610d5fbf4fccbef8ee3d7",
+    "reviewer": "site-review-jwcYFctcOkrF08YttDxc-8XDt47L1V7dZyZ9_LnZODE",
+    "source_sha256": "6c40ad798899387dcbbbe9413956963e57e30a6a3d42e89d5f2c427327c8f6db",
+    "target_digest": "cb345cd7619d8607dabeb7d07df80ad1e0e5812066145fa509f3262d0bd0e47a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Astérisque 61 (1979), printed page 77, the block construction at the end of the page, and printed page 78, the opening threshold conjecture.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the conjecture. Gérald Tenenbaum gave a double exponential counterexample to the published one-sided claim using a necessary condition of Richard R. Hall and Gérald Tenenbaum. Tenenbaum also proved the threshold for the two-sided growth condition he reported from later discussions with Erdős.",
+    "revision": "85e1dc20fcc7507e370610d5fbf4fccbef8ee3d7",
+    "sha256": "6c40ad798899387dcbbbe9413956963e57e30a6a3d42e89d5f2c427327c8f6db"
+  },
+  "source_digest": "6c40ad798899387dcbbbe9413956963e57e30a6a3d42e89d5f2c427327c8f6db",
+  "sources": {
+    "README.md": {
+      "sha256": "6c40ad798899387dcbbbe9413956963e57e30a6a3d42e89d5f2c427327c8f6db"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∃ α : ℝ, 0 < α ∧ α < 1 ∧\n  ∀ n : ℕ → ℕ,\n    0 < n 0 →\n    (∃ c : ℝ, 0 < c ∧\n      ∀ i : ℕ, (1 + c) * (n i : ℝ) < (n (i + 1) : ℝ)) →\n    ∀ β : ℝ,\n      let multiples : Set ℕ := {m | 0 < m ∧\n        ∃ i d : ℕ, d ∣ m ∧ (n i : ℝ) < (d : ℝ) ∧\n          (d : ℝ) < (n i : ℝ) * (1 + 1 / Real.rpow ((i : ℝ) + 1) β)}\n      let hasDensity : ℝ → Prop := fun δ =>\n        Filter.Tendsto\n          (fun x : ℕ => (Set.ncard (multiples ∩ Set.Icc 1 x) : ℝ) / (x : ℝ))\n          Filter.atTop (nhds δ)\n      (β < α → hasDensity 1) ∧\n        (α < β → ∃ δ : ℝ, δ < 1 ∧ hasDensity δ)\n)\n",
+    "state": "preparing",
+    "target_digest": "cb345cd7619d8607dabeb7d07df80ad1e0e5812066145fa509f3262d0bd0e47a"
+  },
+  "target_id": "proposition"
+}
